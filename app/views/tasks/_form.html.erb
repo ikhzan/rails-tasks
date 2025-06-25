@@ -1,0 +1,45 @@
+<%= form_with(model: task, class: "space-y-6") do |form| %>
+  <% if task.errors.any? %>
+    <div class="bg-red-100 text-red-800 border border-red-200 p-4 rounded">
+      <h2 class="font-bold mb-2"><%= pluralize(task.errors.count, "error") %> prohibited this task from being saved:</h2>
+      <ul class="list-disc list-inside">
+        <% task.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% input_classes = "mt-1 block w-full px-4 py-3 h-12 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-200 focus:border-blue-400" %>
+
+  <div>
+    <%= form.label :title, class: "block font-medium text-gray-700" %>
+    <%= form.text_field :title, class: input_classes %>
+  </div>
+
+  <div>
+    <%= form.label :description, class: "block font-medium text-gray-700" %>
+    <%= form.text_area :description, rows: 4, class: "mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-200 focus:border-blue-400" %>
+  </div>
+
+  <div>
+    <%= form.label :due_date, class: "block font-medium text-gray-700" %>
+    <%= form.datetime_field :due_date, class: input_classes %>
+  </div>
+
+  <div class="flex items-center">
+    <%= form.check_box :completed, class: "mr-2 rounded border-gray-300 text-blue-600 focus:ring focus:ring-blue-200" %>
+    <%= form.label :completed, class: "text-gray-700" %>
+  </div>
+
+  <div>
+    <%= form.label :team_id, "Team", class: "block font-medium text-gray-700" %>
+    <%= form.collection_select :team_id, Team.all, :id, :name,
+      { prompt: "Select a Team" },
+      { class: input_classes } %>
+  </div>
+
+  <div>
+    <%= form.submit class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded shadow" %>
+  </div>
+<% end %>

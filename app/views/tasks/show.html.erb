@@ -1,0 +1,22 @@
+<div class="max-w-2xl mx-auto bg-white shadow rounded-lg p-6 space-y-4">
+  <h1 class="text-2xl font-bold text-gray-800"><%= @task.title %></h1>
+
+  <p class="text-gray-600"><%= @task.description.presence || "No description provided." %></p>
+
+  <div class="flex items-center space-x-4 text-sm text-gray-500">
+    <span>Due: <%= @task.due_date&.strftime("%b %d, %Y") || "N/A" %></span>
+    <span>Team: <%= @task.team&.name || "Unassigned" %></span>
+    <span>Status:
+      <% if @task.completed %>
+        <span class="text-green-600 font-semibold">✅ Completed</span>
+      <% else %>
+        <span class="text-yellow-600 font-semibold animate-pulse">⏳ In Progress</span>
+      <% end %>
+    </span>
+  </div>
+
+  <div class="pt-4">
+    <%= link_to "Edit", edit_task_path(@task), class: "inline-block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded" %>
+    <%= link_to "Back", tasks_path, class: "ml-2 text-gray-600 hover:underline" %>
+  </div>
+</div>

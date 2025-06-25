@@ -1,0 +1,28 @@
+<%= form_with(model: team, class: "space-y-6") do |form| %>
+  <% if team.errors.any? %>
+    <div class="bg-red-100 text-red-800 border border-red-200 p-4 rounded">
+      <h2 class="font-bold mb-2"><%= pluralize(team.errors.count, "error") %> prohibited this team from being saved:</h2>
+      <ul class="list-disc list-inside">
+        <% team.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% input_classes = "mt-1 block w-full px-4 py-3 h-12 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-200 focus:border-blue-400" %>
+
+  <div>
+    <%= form.label :name, class: "block font-medium text-gray-700" %>
+    <%= form.text_field :name, class: input_classes %>
+  </div>
+
+  <div>
+    <%= form.label :description, class: "block font-medium text-gray-700" %>
+    <%= form.text_area :description, rows: 4, class: "mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring focus:ring-blue-200 focus:border-blue-400" %>
+  </div>
+
+  <div>
+    <%= form.submit class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded shadow" %>
+  </div>
+<% end %>

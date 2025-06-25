@@ -1,0 +1,25 @@
+<div class="flex justify-end mb-6">
+  <%= link_to "New Task", new_task_path, class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded shadow" %>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+  <% @tasks.each do |task| %>
+    <div class="bg-white rounded-lg shadow p-5 space-y-3 border border-gray-200">
+      <div class="flex justify-between items-center">
+        <h2 class="text-xl font-semibold text-gray-800"><%= task.title %></h2>
+        <% if task.completed %>
+          <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full">
+            ✅ Completed
+          </span>
+        <% else %>
+          <span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 rounded-full animate-pulse">
+            ⏳ In Progress
+          </span>
+        <% end %>
+      </div>
+      <p class="text-gray-600 text-sm"><%= truncate(task.description, length: 100) %></p>
+      <p class="text-sm text-gray-500">Due: <%= task.due_date&.strftime("%b %d, %Y") || "N/A" %></p>
+      <p class="text-sm text-blue-600">Team: <%= task.team&.name || "Unassigned" %></p>
+      <%= link_to "View", task_path(task), class: "inline-block mt-2 text-sm text-white bg-blue-500 hover:bg-blue-600 px-3 py-1 rounded" %>
+    </div>
+  <% end %>
+</div>
